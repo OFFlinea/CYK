@@ -147,6 +147,11 @@ class CYKParser(ParsingAlgorithm):
         self.binary_rules = defaultdict(list)
 
     def fit(self, grammar: Grammar):
+        if grammar.start_symbol not in grammar.non_terminals:
+            raise GrammarException(
+                f"Start symbol '{grammar.start_symbol}' is not in NonTerminals set: {grammar.non_terminals}"
+            )
+
         self.cnf_grammar, self.empty_word_allowed = CNFConverter.to_cnf(grammar)
         self.terminal_rules.clear()
         self.binary_rules.clear()

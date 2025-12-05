@@ -236,5 +236,24 @@ class TestCYKExtended(unittest.TestCase):
         no = ["101", "11001", ""]
         self._build_and_test(g, yes, no)
 
+    def test_19_user_case_ACA(self):
+        """
+        Проверка корректности работы с nullable.
+        S -> A C A
+        A -> epsilon | a
+        C -> c
+        Язык: {c, ac, ca, aca}
+        """
+        g = Grammar({"S", "A", "C"}, {"a", "c"}, "S")
+        g.add_rule("S", ["A", "C", "A"])
+        g.add_rule("A", [])
+        g.add_rule("A", ["a"])
+        g.add_rule("C", ["c"])
+        
+        yes = ["c", "ac", "ca", "aca"]
+        no = ["a", "aa", "", "cc"] 
+        
+        self._build_and_test(g, yes, no)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
